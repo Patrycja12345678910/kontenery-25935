@@ -9,3 +9,4 @@ Repozytorium zawiera zadania wykonane w ramach laboratoriów z technologii konte
 3. [Laboratorium 3 - Volumes, Bind Mounts i Backup](lab03/README.md)
 4. [Laboratorium 4 - Sieci Docker](lab04/README.md)
 5. [Laboratorium 5 - Docker Compose](lab05/README.md)
+6. [Laboratorium 6 - Docker Compose: zaawansowane scenariusze](lab06/README.md)
