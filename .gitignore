@@ -20,3 +20,10 @@ node_modules/
 *.log
 
 !lab05/volumes/init.sql
+
+# Sekrety Drone CI
+lab06/gitea-drone/.env
+lab06/secrets/secrets-dir/
+
+# Lokalna baza danych Django
+lab06/11-django-react/backend/db.sqlite3

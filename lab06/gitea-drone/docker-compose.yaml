@@ -1,0 +1,48 @@
+services:
+  gitea:
+    image: gitea/gitea:1.24
+    container_name: lab06-gitea
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__server__ROOT_URL=http://host.docker.internal:3001/
+    ports:
+      - "3001:3000"
+      - "2222:22"
+    volumes:
+      - gitea-data:/data
+
+  drone:
+    image: drone/drone:2
+    container_name: lab06-drone
+    environment:
+      - DRONE_GITEA_SERVER=http://host.docker.internal:3001
+      - DRONE_GITEA_CLIENT_ID=${DRONE_GITEA_CLIENT_ID}
+      - DRONE_GITEA_CLIENT_SECRET=${DRONE_GITEA_CLIENT_SECRET}
+      - DRONE_RPC_SECRET=${DRONE_RPC_SECRET}
+      - DRONE_SERVER_HOST=localhost:3002
+      - DRONE_SERVER_PROTO=http
+    ports:
+      - "3002:80"
+    volumes:
+      - drone-data:/data
+    depends_on:
+      - gitea
+
+  drone-runner:
+    image: drone/drone-runner-docker:1
+    container_name: lab06-drone-runner
+    environment:
+      - DRONE_RPC_PROTO=http
+      - DRONE_RPC_HOST=drone
+      - DRONE_RPC_SECRET=${DRONE_RPC_SECRET}
+      - DRONE_RUNNER_CAPACITY=1
+      - DRONE_RUNNER_NAME=lab06-runner
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - drone
+
+volumes:
+  gitea-data:
+  drone-data:

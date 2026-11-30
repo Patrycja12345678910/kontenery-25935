@@ -1,0 +1,34 @@
+# docker-compose.yaml
+services:
+  app:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: secret
+
+  # Tylko w trybie debug
+  adminer:
+    image: adminer
+    ports:
+      - "8086:8080"
+    profiles:
+      - debug
+
+  # Tylko w trybie monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    profiles:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    profiles:
+      - monitoring
