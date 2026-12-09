@@ -1,0 +1,13 @@
+# Lokalne bazy danych
+**/db.sqlite3
+
+# Pliki ze zmiennymi środowiskowymi
+**/.env
+
+# Pliki pomocnicze
+flask-app/task.json
+
+# Pliki generowane automatycznie
+**/__pycache__/
+**/node_modules/
+**/.venv/
