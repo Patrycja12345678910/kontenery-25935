@@ -1,0 +1,12 @@
+# Pliki IntelliJ
+.idea/
+
+# Zmienne środowiskowe
+**/.env
+
+# Pliki tymczasowe Pythona
+**/__pycache__/
+**/*.pyc
+
+# Lokalne środowiska Pythona
+**/.venv/
