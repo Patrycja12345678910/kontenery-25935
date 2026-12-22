@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Docker</title>
+</head>
+<body>
+<h1>Blog Docker</h1>
+
+<h2>Nowy post</h2>
+<form id="post-form">
+    <input id="title" type="text" placeholder="Tytuł" required>
+    <textarea id="content" placeholder="Treść posta" required></textarea>
+    <button type="submit">Dodaj post</button>
+</form>
+
+<h2>Wyszukaj post</h2>
+<input type="text" id="search" placeholder="Wpisz tytuł posta">
+<button type="button" onclick="searchPosts()">Szukaj</button>
+<h2>Wpisy</h2>
+<div id="posts"></div>
+
+<script>
+    async function loadPosts() {
+        const response = await fetch('/api/posts');
+        const data = await response.json();
+
+        document.getElementById('posts').innerHTML =
+            data.posts.map(post => `
+                    <article>
+                        <h3>${post.title}</h3>
+                        <p>${post.content}</p>
+                    </article>
+                `).join('');
+    }
+
+    document.getElementById('post-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        await fetch('/api/posts', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                title: document.getElementById('title').value,
+                content: document.getElementById('content').value
+            })
+        });
+
+        event.target.reset();
+        loadPosts();
+    });
+
+    async function searchPosts() {
+        const query = document.getElementById('search').value;
+
+        const response = await fetch('/api/posts/search?q=' + encodeURIComponent(query));
+        const data = await response.json();
+
+        document.getElementById('posts').innerHTML =
+            data.posts.map(post => `
+            <article>
+                <h3>${post.title}</h3>
+                <p>${post.content}</p>
+            </article>
+        `).join('');
+    }
+
+    loadPosts();
+</script>
+</body>
+</html>

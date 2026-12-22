@@ -1,0 +1,58 @@
+name: Lab 9 - Docker CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab09/**'
+      - '.github/workflows/lab09-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: lab09/blog-app
+
+    env:
+      DB_NAME: blog
+      DB_USER: postgres
+      DB_PASSWORD: ci_test_password
+
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Sprawdzenie konfiguracji Docker Compose
+        run: docker compose config --quiet
+
+      - name: Budowanie obrazow
+        run: docker compose build
+
+      - name: Uruchomienie kontenerow
+        run: docker compose up -d
+
+      - name: Test dzialania API
+        run: |
+          for i in {1..20}; do
+            if curl --fail http://localhost/api/posts; then
+              echo "API dziala poprawnie!"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Blad: API nie odpowiada"
+          exit 1
+
+      - name: Test dodawania posta
+        run: |
+          curl --fail -X POST http://localhost/api/posts \
+            -H "Content-Type: application/json" \
+            -d '{"title":"Test CI","content":"Post dodany przez GitHub Actions"}'
+
+      - name: Zatrzymanie kontenerow
+        if: always()
+        run: docker compose down
