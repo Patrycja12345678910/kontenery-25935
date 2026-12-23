@@ -12,3 +12,4 @@ Repozytorium zawiera zadania wykonane w ramach laboratoriów z technologii konte
 6. [Laboratorium 6 - Docker Compose: zaawansowane scenariusze](lab06/README.md)
 7. [Laboratorium 7 - Konteneryzacja różnych typów aplikacji](lab07/README.md)
 8. [Laboratorium 8 - Bezpieczeństwo i optymalizacja Docker](lab08/README.md)
+9. [Laboratorium 9 - Własny projekt Docker Compose](lab09/README.md)
